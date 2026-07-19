@@ -27,6 +27,7 @@ func main() {
 	// create handler intergface and register it with handler
 	handler := http.FileServer(http.Dir("."))
 	serverMux.Handle("/", handler)	// server index.html
+	serverMux.HandleFunc("GET /api/healthz", HandleHealthz)
 
 	// start server
 	err := server.ListenAndServe()
