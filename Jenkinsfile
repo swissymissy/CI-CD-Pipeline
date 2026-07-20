@@ -38,5 +38,14 @@ pipeline {
                 }
             }
         }
+
+        stage ('Deploy') {
+            steps {
+                sh '''
+                    terraform init -input=false
+                    terraform apply -auto-approve -input=false
+                   '''
+            }
+        }
     }
 }
