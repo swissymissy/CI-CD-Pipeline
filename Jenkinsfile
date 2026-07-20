@@ -1,6 +1,9 @@
 pipeline {
     agent any
 
+    triggers {
+        pollSCM('H/2 * * * *')
+    }
     environment {
         IMAGE_NAME = 'cicd-server'
         IMAGE_TAG = "${env.BUILD_NUMBER}"
