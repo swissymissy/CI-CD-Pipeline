@@ -1,5 +1,15 @@
-# docker image for installing docker CLI inside jenkins container
+# image for installing docker CLI and terraform inside jenkins container
 FROM jenkins/jenkins:lts
 USER root 
-RUN apt-get update && apt-get install -y docker.io && rm -rf /var/lib/apt/lists/*
+
+# install docker CLI
+RUN apt-get update && apt-get install -y docker.io unzip && rm -rf /var/lib/apt/lists/*
+
+# terraform 
+ARG TERRAFORM_VERSION=1.15.8
+RUN curl -fsSL "https://releases.hashicorp.com/terraform/${TERRAFORM_VERSION}/terraform_${TERRAFORM_VERSION}_linux_amd64.zip" -o /tmp/tf.zip && \
+    unzip /tmp/tf.zip -d /usr/local/bin && \
+    rm /tmp/tf.zip && \
+    terraform version
+    
 USER jenkins 
