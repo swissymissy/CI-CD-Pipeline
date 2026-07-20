@@ -19,7 +19,7 @@ pipeline {
                     docker rm -f smoke-test || true
                     docker run -d --name smoke-test --network jenkins-net ${IMAGE_NAME}:${IMAGE_TAG}
 
-                    for i in ${seq 1 10}; do
+                    for i in $(seq 1 10); do
                         curl -fsS http://smoke-test:8080/api/healthz && break
                         echo "waiting for server... ($i)"
                         sleep 1
