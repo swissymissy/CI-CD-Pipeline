@@ -1,7 +1,7 @@
 pipeline {
     agent any
 
-    environmet {
+    environment {
         IMAGE_NAME = 'cicd-server'
         IMAGE_TAG = "${env.BUILD_NUMBER}"
     }
